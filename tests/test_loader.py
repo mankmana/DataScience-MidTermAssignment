@@ -13,7 +13,7 @@ RAW_CSV = b"PassengerId,Survived,Age,Sex\n1,1,22,female\n2,0,35,male\n3,1,,femal
 
 def _write_raw_file(project_root: Path, contents: bytes = RAW_CSV) -> Path:
     raw_path = project_root / "data" / "raw" / "kaggle_titanic_train.csv"
-    raw_path.parent.mkdir(parents=True)
+    raw_path.parent.mkdir(parents=True, exist_ok=True)
     raw_path.write_bytes(contents)
     return raw_path
 
