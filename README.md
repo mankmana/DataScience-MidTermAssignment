@@ -42,3 +42,7 @@ The pipeline will use a fixed random seed, record dataset provenance, save split
 
 The current raw input is `data/raw/kaggle_titanic_train.csv`, supplied from Kaggle's Titanic competition. It contains the labeled `Survived` target. The loader records the source URL and SHA-256 hash in the dataset card. Kaggle marks the data as subject to competition rules, so redistribution permissions must be checked before publishing the raw CSV.
 
+## Project video
+
+[Watch the project video on YouTube](https://youtu.be/J17zYRM85Dc)
+
