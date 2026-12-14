@@ -1,0 +1,54 @@
+{
+  "checks": [
+    {
+      "corrective_action": "Recreate the stratified split and manifest before continuing.",
+      "evidence": "train=712, holdout=179, total=891; positions are disjoint and complete=True",
+      "name": "split_integrity",
+      "severity_if_failed": "STOP",
+      "status": "passed"
+    },
+    {
+      "corrective_action": "Regenerate downstream artifacts from the same dataset card.",
+      "evidence": "dataset hash='7d118fef8b6ccf7f81111877bc388536f7b1e498a655e3d649d19aaa010e9f6f'; mismatches=none",
+      "name": "dataset_provenance_consistency",
+      "severity_if_failed": "STOP",
+      "status": "passed"
+    },
+    {
+      "corrective_action": "Document all feature exclusions and move every transformation into the training-fold pipeline.",
+      "evidence": "features=['Pclass', 'Age', 'SibSp', 'Parch', 'Fare', 'Sex', 'Embarked']; fit_scope='inside each training fold through the model pipeline'; holdout_policy='holdout rows are not used for fitting, feature decisions, or model selection'",
+      "name": "feature_policy",
+      "severity_if_failed": "FIX-FIRST",
+      "status": "passed"
+    },
+    {
+      "corrective_action": "Regenerate EDA using training rows only and record the scope explicitly.",
+      "evidence": "training_only=True; holdout_used=False",
+      "name": "eda_scope",
+      "severity_if_failed": "STOP",
+      "status": "passed"
+    },
+    {
+      "corrective_action": "Re-run model comparison with the required baseline, metrics, stratified CV, and untouched hold-out.",
+      "evidence": "models=['dummy_prior', 'logistic_regression', 'random_forest']; cv={'n_splits': 5, 'procedure': 'StratifiedKFold', 'random_state': 42, 'shuffle': True, 'training_only': True}; primary_metric='balanced_accuracy'; selected='random_forest'; selected_beats_dummy=True; holdout_evaluation='not_run'",
+      "name": "training_only_model_comparison",
+      "severity_if_failed": "FIX-FIRST",
+      "status": "passed"
+    },
+    {
+      "corrective_action": "Restore the unfitted Pipeline/ColumnTransformer definition before model review.",
+      "evidence": "pipelines=['dummy_prior', 'logistic_regression', 'random_forest']; every preprocessor is a ColumnTransformer=True",
+      "name": "pipeline_definition",
+      "severity_if_failed": "STOP",
+      "status": "passed"
+    }
+  ],
+  "corrective_actions": [],
+  "evidence": [],
+  "holdout_authorized": true,
+  "next_stage": "final_holdout_evaluation",
+  "scope": "pre_holdout_gate",
+  "stage": "validation_critic",
+  "status": "success",
+  "verdict": "GO"
+}
