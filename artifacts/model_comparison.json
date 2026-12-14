@@ -1,0 +1,171 @@
+{
+  "cv": {
+    "n_splits": 5,
+    "procedure": "StratifiedKFold",
+    "random_state": 42,
+    "shuffle": true,
+    "training_only": true
+  },
+  "dataset_card_sha256": "7d118fef8b6ccf7f81111877bc388536f7b1e498a655e3d649d19aaa010e9f6f",
+  "feature_policy": {
+    "audit_verdict_before_resolution": "FIX-FIRST",
+    "categorical_features": [
+      "Sex",
+      "Embarked"
+    ],
+    "dataset_card_sha256": "7d118fef8b6ccf7f81111877bc388536f7b1e498a655e3d649d19aaa010e9f6f",
+    "excluded_features": [
+      {
+        "column": "PassengerId",
+        "decision": "exclude",
+        "reason": "unique row identifier; excluded from modeling"
+      },
+      {
+        "column": "Name",
+        "decision": "exclude",
+        "reason": "high-cardinality identifier-like field; excluded from the first model"
+      },
+      {
+        "column": "Ticket",
+        "decision": "exclude",
+        "reason": "high-cardinality group identifier; excluded from the first model"
+      },
+      {
+        "column": "Cabin",
+        "decision": "exclude",
+        "reason": "77.1% missing in the raw data; excluded from the first model"
+      }
+    ],
+    "fit_scope": "inside each training fold through the model pipeline",
+    "holdout_policy": "holdout rows are not used for fitting, feature decisions, or model selection",
+    "numeric_features": [
+      "Pclass",
+      "Age",
+      "SibSp",
+      "Parch",
+      "Fare"
+    ],
+    "stage": "feature_engineering",
+    "status": "success",
+    "target_column": "Survived",
+    "transformations": {
+      "categorical": [
+        "most-frequent imputation",
+        "one-hot encoding with unknown-category handling"
+      ],
+      "numeric": [
+        "median imputation with missing indicators",
+        "standard scaling"
+      ]
+    }
+  },
+  "holdout_evaluation": "not_run",
+  "holdout_rows": 179,
+  "models": {
+    "dummy_prior": {
+      "estimator": "DummyClassifier",
+      "metrics": {
+        "accuracy": {
+          "mean": 0.6165763813651137,
+          "std": 0.002749420918840616
+        },
+        "balanced_accuracy": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "f1": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "pr_auc": {
+          "mean": 0.3834236186348862,
+          "std": 0.002749420918840635
+        },
+        "precision": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "recall": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "roc_auc": {
+          "mean": 0.5,
+          "std": 0.0
+        }
+      }
+    },
+    "logistic_regression": {
+      "estimator": "LogisticRegression",
+      "metrics": {
+        "accuracy": {
+          "mean": 0.7935684034275583,
+          "std": 0.02476653678699907
+        },
+        "balanced_accuracy": {
+          "mean": 0.7764820619993034,
+          "std": 0.022247966828722807
+        },
+        "f1": {
+          "mean": 0.723724407472071,
+          "std": 0.026919622742163786
+        },
+        "pr_auc": {
+          "mean": 0.8243549273368064,
+          "std": 0.021654106346675497
+        },
+        "precision": {
+          "mean": 0.7471114796248797,
+          "std": 0.04589670695164466
+        },
+        "recall": {
+          "mean": 0.7034343434343434,
+          "std": 0.02773429920434867
+        },
+        "roc_auc": {
+          "mean": 0.8485235188879388,
+          "std": 0.009421632619274605
+        }
+      }
+    },
+    "random_forest": {
+      "estimator": "RandomForestClassifier",
+      "metrics": {
+        "accuracy": {
+          "mean": 0.8145868216290753,
+          "std": 0.007632417518392346
+        },
+        "balanced_accuracy": {
+          "mean": 0.792014106583072,
+          "std": 0.01185501405929955
+        },
+        "f1": {
+          "mean": 0.7415405313640607,
+          "std": 0.016780938880022734
+        },
+        "pr_auc": {
+          "mean": 0.8395477040329847,
+          "std": 0.016851203740739385
+        },
+        "precision": {
+          "mean": 0.7972828779542835,
+          "std": 0.028608280570811263
+        },
+        "recall": {
+          "mean": 0.6957575757575757,
+          "std": 0.043938348994889374
+        },
+        "roc_auc": {
+          "mean": 0.8673719166587505,
+          "std": 0.011682881669735419
+        }
+      }
+    }
+  },
+  "primary_metric": "balanced_accuracy",
+  "selected_model": "random_forest",
+  "stage": "modeling",
+  "status": "success",
+  "target_column": "Survived",
+  "training_rows": 712
+}

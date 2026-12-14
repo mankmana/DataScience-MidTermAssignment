@@ -19,6 +19,8 @@ reports/figures/*
 !data/processed/.gitkeep
 !artifacts/.gitkeep
 !reports/figures/.gitkeep
+!artifacts/*.json
+!reports/figures/*.png
 
 # Notebook runtime state
 .ipynb_checkpoints/

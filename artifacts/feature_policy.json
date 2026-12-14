@@ -1,0 +1,52 @@
+{
+  "audit_verdict_before_resolution": "FIX-FIRST",
+  "categorical_features": [
+    "Sex",
+    "Embarked"
+  ],
+  "dataset_card_sha256": "7d118fef8b6ccf7f81111877bc388536f7b1e498a655e3d649d19aaa010e9f6f",
+  "excluded_features": [
+    {
+      "column": "PassengerId",
+      "decision": "exclude",
+      "reason": "unique row identifier; excluded from modeling"
+    },
+    {
+      "column": "Name",
+      "decision": "exclude",
+      "reason": "high-cardinality identifier-like field; excluded from the first model"
+    },
+    {
+      "column": "Ticket",
+      "decision": "exclude",
+      "reason": "high-cardinality group identifier; excluded from the first model"
+    },
+    {
+      "column": "Cabin",
+      "decision": "exclude",
+      "reason": "77.1% missing in the raw data; excluded from the first model"
+    }
+  ],
+  "fit_scope": "inside each training fold through the model pipeline",
+  "holdout_policy": "holdout rows are not used for fitting, feature decisions, or model selection",
+  "numeric_features": [
+    "Pclass",
+    "Age",
+    "SibSp",
+    "Parch",
+    "Fare"
+  ],
+  "stage": "feature_engineering",
+  "status": "success",
+  "target_column": "Survived",
+  "transformations": {
+    "categorical": [
+      "most-frequent imputation",
+      "one-hot encoding with unknown-category handling"
+    ],
+    "numeric": [
+      "median imputation with missing indicators",
+      "standard scaling"
+    ]
+  }
+}

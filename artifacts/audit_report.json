@@ -1,0 +1,144 @@
+{
+  "columns": 12,
+  "constant_columns": [],
+  "dataset_card_sha256": "7d118fef8b6ccf7f81111877bc388536f7b1e498a655e3d649d19aaa010e9f6f",
+  "decisions": [
+    {
+      "category": "identifier",
+      "column": "PassengerId",
+      "decision": "exclude_from_modeling",
+      "reason": "column name indicates an identifier; at least 90% of values are distinct",
+      "unique_count": 891,
+      "unique_rate": 1.0
+    },
+    {
+      "category": "identifier",
+      "column": "Name",
+      "decision": "review_before_modeling",
+      "reason": "at least 90% of values are distinct",
+      "unique_count": 891,
+      "unique_rate": 1.0
+    },
+    {
+      "category": "missing_values",
+      "column": "Age",
+      "decision": "define_training_only_imputation_policy",
+      "reason": "feature contains missing values and requires a fitted pipeline policy"
+    },
+    {
+      "category": "missing_values",
+      "column": "Cabin",
+      "decision": "define_training_only_imputation_policy",
+      "reason": "feature contains missing values and requires a fitted pipeline policy"
+    },
+    {
+      "category": "missing_values",
+      "column": "Embarked",
+      "decision": "define_training_only_imputation_policy",
+      "reason": "feature contains missing values and requires a fitted pipeline policy"
+    }
+  ],
+  "duplicate_summary": {
+    "duplicate_group_count": 0,
+    "duplicate_row_count": 0,
+    "has_duplicates": false
+  },
+  "fix_first_reasons": [
+    "suspicious features require explicit modeling decisions",
+    "missing features require a training-only imputation policy"
+  ],
+  "identifier_like_columns": [
+    {
+      "column": "PassengerId",
+      "decision": "exclude_from_modeling",
+      "reason": "column name indicates an identifier; at least 90% of values are distinct",
+      "unique_count": 891,
+      "unique_rate": 1.0
+    },
+    {
+      "column": "Name",
+      "decision": "review_before_modeling",
+      "reason": "at least 90% of values are distinct",
+      "unique_count": 891,
+      "unique_rate": 1.0
+    }
+  ],
+  "missingness": {
+    "Age": {
+      "count": 177,
+      "rate": 0.19865319865319866
+    },
+    "Cabin": {
+      "count": 687,
+      "rate": 0.7710437710437711
+    },
+    "Embarked": {
+      "count": 2,
+      "rate": 0.002244668911335578
+    },
+    "Fare": {
+      "count": 0,
+      "rate": 0.0
+    },
+    "Name": {
+      "count": 0,
+      "rate": 0.0
+    },
+    "Parch": {
+      "count": 0,
+      "rate": 0.0
+    },
+    "PassengerId": {
+      "count": 0,
+      "rate": 0.0
+    },
+    "Pclass": {
+      "count": 0,
+      "rate": 0.0
+    },
+    "Sex": {
+      "count": 0,
+      "rate": 0.0
+    },
+    "SibSp": {
+      "count": 0,
+      "rate": 0.0
+    },
+    "Survived": {
+      "count": 0,
+      "rate": 0.0
+    },
+    "Ticket": {
+      "count": 0,
+      "rate": 0.0
+    }
+  },
+  "post_outcome_columns": [],
+  "redundant_or_derived_columns": [],
+  "rows": 891,
+  "split_integrity": {
+    "holdout_rows": 179,
+    "position_overlap": false,
+    "positions_cover_dataset": true,
+    "problems": [],
+    "row_identifier": "PassengerId",
+    "train_rows": 712,
+    "valid": true
+  },
+  "stage": "data_audit",
+  "status": "success",
+  "stop_reasons": [],
+  "target_column": "Survived",
+  "target_duplicate_columns": [],
+  "titanic_field_presence": {
+    "adult_male": null,
+    "alive": null,
+    "class": null,
+    "deck": null,
+    "embark_town": null,
+    "embarked": "Embarked",
+    "survived": "Survived",
+    "who": null
+  },
+  "verdict": "FIX-FIRST"
+}
