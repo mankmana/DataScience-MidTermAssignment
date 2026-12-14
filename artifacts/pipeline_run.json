@@ -1,0 +1,124 @@
+{
+  "gates": [
+    {
+      "action": "resolved_by_feature_policy",
+      "after": "audit",
+      "verdict": "FIX-FIRST"
+    },
+    {
+      "action": "authorize_holdout_once",
+      "after": "validation_critic",
+      "verdict": "GO"
+    }
+  ],
+  "stage": "orchestrator",
+  "stage_order": [
+    "load",
+    "split",
+    "audit",
+    "eda",
+    "feature_engineering",
+    "modeling",
+    "validation_critic",
+    "holdout_evaluation",
+    "reporting"
+  ],
+  "stages": [
+    {
+      "artifact_paths": [
+        "artifacts/dataset_card.json"
+      ],
+      "notes": [
+        "rows=891",
+        "target=Survived"
+      ],
+      "stage": "load",
+      "status": "success"
+    },
+    {
+      "artifact_paths": [
+        "artifacts/split_manifest.json"
+      ],
+      "notes": [
+        "train_rows=712",
+        "holdout_rows=179"
+      ],
+      "stage": "split",
+      "status": "success"
+    },
+    {
+      "artifact_paths": [
+        "artifacts/audit_report.json"
+      ],
+      "notes": [
+        "verdict=FIX-FIRST"
+      ],
+      "stage": "audit",
+      "status": "success"
+    },
+    {
+      "artifact_paths": [
+        "artifacts/eda_report.json",
+        "reports/eda_report.md"
+      ],
+      "notes": [
+        "training_only=True"
+      ],
+      "stage": "eda",
+      "status": "success"
+    },
+    {
+      "artifact_paths": [
+        "artifacts/feature_policy.json"
+      ],
+      "notes": [
+        "fit_scope=inside each training fold through the model pipeline"
+      ],
+      "stage": "feature_engineering",
+      "status": "success"
+    },
+    {
+      "artifact_paths": [
+        "artifacts/model_comparison.json"
+      ],
+      "notes": [
+        "selected_model=random_forest"
+      ],
+      "stage": "modeling",
+      "status": "success"
+    },
+    {
+      "artifact_paths": [
+        "artifacts/critic_report.json"
+      ],
+      "notes": [
+        "verdict=GO"
+      ],
+      "stage": "validation_critic",
+      "status": "success"
+    },
+    {
+      "artifact_paths": [
+        "artifacts/holdout_evaluation.json"
+      ],
+      "notes": [
+        "selected_model=random_forest",
+        "evaluation_count=1"
+      ],
+      "stage": "holdout_evaluation",
+      "status": "success"
+    },
+    {
+      "artifact_paths": [
+        "reports/final_report.md",
+        "reports/video_script.md"
+      ],
+      "notes": [
+        "generated_from_validated_artifacts"
+      ],
+      "stage": "reporting",
+      "status": "success"
+    }
+  ],
+  "status": "success"
+}

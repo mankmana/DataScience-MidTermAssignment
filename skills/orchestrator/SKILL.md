@@ -10,7 +10,7 @@ Coordinate the data-science stages in this order: load, split, audit, EDA, featu
 ## Required controls
 
 - Require a dataset card, target definition, random seed, and split manifest before modeling.
-- Stop downstream stages when the audit or critic returns `FIX-FIRST` or `STOP`.
+- Stop model selection, hold-out evaluation, and reporting when the audit or critic returns `FIX-FIRST` or `STOP`. A `FIX-FIRST` audit may allow descriptive EDA and an explicit remediation stage, but no modeling gate may open until the remediation is recorded. `STOP` blocks all downstream stages.
 - Keep the hold-out test set unavailable for feature selection and model selection.
 - Require every stage to record its inputs, outputs, assumptions, and artifact paths.
 - Do not replace missing evidence with optimistic assumptions.

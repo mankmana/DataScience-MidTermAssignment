@@ -42,6 +42,16 @@ The pipeline will use a fixed random seed, record dataset provenance, save split
 
 The current raw input is `data/raw/kaggle_titanic_train.csv`, supplied from Kaggle's Titanic competition. It contains the labeled `Survived` target. The loader records the source URL and SHA-256 hash in the dataset card. Kaggle marks the data as subject to competition rules, so redistribution permissions must be checked before publishing the raw CSV.
 
-## Current status
+## Results and deliverables
 
-The repository scaffold is in place. Implementation will proceed stage by stage, beginning with the loader and split contract.
+The Titanic workflow has been executed end to end through the orchestrator. The validation critic returned `GO`, and the selected random forest was evaluated once on the untouched 179-row hold-out set.
+
+- [Final report](./reports/final_report.md)
+- [Explanation video script](./reports/video_script.md)
+- [Pipeline run metadata](./artifacts/pipeline_run.json)
+- [Hold-out evaluation](./artifacts/holdout_evaluation.json)
+- [Stage notebooks](./notebooks/README.md)
+
+Final hold-out metrics: accuracy `0.804`, balanced accuracy `0.773`, F1 `0.715`, ROC-AUC `0.838`, and PR-AUC `0.813`.
+
+Public explanation-video link: to be added after recording and uploading the video.

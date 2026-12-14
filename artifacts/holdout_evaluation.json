@@ -1,0 +1,23 @@
+{
+  "dataset_card_sha256": "7d118fef8b6ccf7f81111877bc388536f7b1e498a655e3d649d19aaa010e9f6f",
+  "evaluation_count": 1,
+  "fit_scope": "selected pipeline fit on training rows only",
+  "holdout_rows": 179,
+  "holdout_used_for_selection": false,
+  "metrics": {
+    "accuracy": 0.8044692737430168,
+    "balanced_accuracy": 0.7733860342555994,
+    "f1": 0.7154471544715447,
+    "pr_auc": 0.8133094415888978,
+    "precision": 0.8148148148148148,
+    "recall": 0.6376811594202898,
+    "roc_auc": 0.8384716732542818
+  },
+  "primary_metric": "balanced_accuracy",
+  "selected_model": "random_forest",
+  "selection_scope": "model selected before hold-out evaluation using training-only CV",
+  "stage": "holdout_evaluation",
+  "status": "success",
+  "target_column": "Survived",
+  "training_rows": 712
+}
